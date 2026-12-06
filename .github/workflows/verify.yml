@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Check the Dockerfile scaffolder pin
         run: |
           node scripts/check-docker-pin.mjs
@@ -47,6 +47,8 @@ jobs:
           PY
       - name: Build the image
         run: docker build -t template .
+      - name: Check image ownership and layers
+        run: sh scripts/check-image-ownership.sh template
       - name: Run it and expect HTTP 200 on the health path
         run: |
           HEALTH_PATH=$(python3 -c 'import json;print(json.load(open("service.json"))["healthCheckPath"])')
