@@ -47,6 +47,8 @@ jobs:
           PY
       - name: Build the image
         run: docker build -t template .
+      - name: Check image ownership and layers
+        run: sh scripts/check-image-ownership.sh template
       - name: Run it and expect HTTP 200 on the health path
         run: |
           HEALTH_PATH=$(python3 -c 'import json;print(json.load(open("service.json"))["healthCheckPath"])')
