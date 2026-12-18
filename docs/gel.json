@@ -23,7 +23,8 @@
     "env-example-parity": "report",
     "seo-meta": "report",
     "site-files": "report",
-    "legal-pages": "report"
+    "legal-pages": "report",
+    "mcp-server": "report"
   },
   "status": "experimental",
   "owner": "@odykyi",
