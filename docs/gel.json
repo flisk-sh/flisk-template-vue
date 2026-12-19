@@ -24,7 +24,9 @@
     "seo-meta": "report",
     "site-files": "report",
     "legal-pages": "report",
-    "mcp-server": "report"
+    "mcp-server": "report",
+    "os-command-path": "report",
+    "js-regex-backtracking": "report"
   },
   "status": "experimental",
   "owner": "@odykyi",
