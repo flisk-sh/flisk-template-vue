@@ -16,3 +16,7 @@ updates:
       npm:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+    ignore:
+      # vue-tsc 3 cannot run on TypeScript 7 ("./lib/tsc" is not exported), so the build stops. Remove this when it can.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
