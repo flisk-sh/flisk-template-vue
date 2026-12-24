@@ -1,4 +1,4 @@
-# Local copy of flisk-sh/flisk-cli's byo-template-e2e workflow. The shared one is disabled there, and e2e.yml
+# Local copy of flisk-sh/flisk-cli's byo-template-e2e workflow. The shared one is disabled there, and verify.yml
 # calls this file so the required check keeps its name, "e2e / e2e (flisk up)".
 name: byo-template-e2e
 on:
