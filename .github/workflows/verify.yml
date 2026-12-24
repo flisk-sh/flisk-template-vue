@@ -17,10 +17,14 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Check the Dockerfile scaffolder pin
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - name: Install, build and test the app
         run: |
-          node scripts/check-docker-pin.mjs
-          node --test scripts/check-docker-pin.test.mjs
+          npm ci --ignore-scripts
+          npm run build
+          npm test
       - name: Check README matches service.json
         run: |
           python3 - <<'PY'

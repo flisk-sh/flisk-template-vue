@@ -11,7 +11,7 @@
     "id": "vue",
     "label": "Vue (create-vue)",
     "upstream": "npm create vue@latest",
-    "description": "A real create-vue app, Vite dev server",
-    "notes": "Scaffolder runs at build time; Vite listens on 0.0.0.0 and the port from PORT."
+    "description": "A working Vue 3 app (Vite, TypeScript), built and served as static files",
+    "notes": "The app's code is in this repository; the image installs from the lockfile and runs the production build. It reads PORT and listens on 0.0.0.0."
   }
 }
