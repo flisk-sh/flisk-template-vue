@@ -75,3 +75,15 @@ jobs:
       - name: Clean up
         if: always()
         run: docker rm -f template || true
+
+  e2e:
+    # Runs this template through a real `flisk up` and Traefik.
+    uses: ./.github/workflows/byo-template-e2e.yml
+
+  # A merge that changed what a person gets from this template becomes a new version by itself (flisk-sh/.github ADR-0011).
+  release:
+    needs: [verify, e2e]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    uses: flisk-sh/.github/.github/workflows/template-release.yml@main
