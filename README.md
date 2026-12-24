@@ -1,37 +1,60 @@
-# create-vue
+# Vue starter
 
-**Stack:** a real `create-vue` app
+[![Deploy to Flisk Ship](https://ship.flisk.si/button.svg)](https://ship.flisk.si/?repo=flisk-sh/flisk-template-vue)
 
-**Notes:** scaffolder runs at build time; Vite `--host 0.0.0.0`
+A small Vue 3 app that works: one page, TypeScript, Vite and a test of the build. It has no server, so it deploys as a static site.
 
-Flisk bring-your-own template. The container contract is in [docs/byo.md](https://github.com/flisk-sh/flisk-cli/blob/main/docs/byo.md).
+## Start your own
+
+Press **Use this template** on GitHub, or copy the files without the history:
+
+```bash
+npx degit flisk-sh/flisk-template-vue my-app
+cd my-app
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. You need Node.js 22.18 or newer.
+
+## Where things are
+
+| File | What it is |
+| --- | --- |
+| `src/App.vue` | the page |
+| `src/useTodos.ts` | the data, kept in the browser: call your API here |
+| `src/style.css` | the styles |
+| `test/build.test.mjs` | checks the built files |
 
 ## Check it
 
-Needs Docker. CI runs the same check on every pull request (`.github/workflows/verify.yml`): build, run with `PORT=4000`, expect HTTP 200 on `/`.
-
 ```bash
-docker build -t template . && docker run --rm -e PORT=4000 -p 4000:4000 template
+npm run build && npm test
 ```
 
-The Dockerfile pins the scaffolder in `npm create vue@3.24.0`. To bump it, check the current release with `npm view create-vue version`,
-update that one version, then run the build above. CI rejects any `@latest` in the Dockerfile.
+## Deploy it
+
+Press **Deploy to Flisk Ship** above, or paste your repository's name at [ship.flisk.si](https://ship.flisk.si). Ship runs `npm ci` and `npm run build`, publishes `dist/` and gives you a public address. Keep it without a `start` script: with one, Ship runs a server instead.
+
+Any static host works too: publish `dist/`. The [`Dockerfile`](Dockerfile) serves the same files.
 
 ## Use it in a Flisk project
 
-This repo already includes a [`service.json`](service.json) that registers the resource as `vue-app`, so Flisk picks it up automatically when this folder is inside a Flisk project.
+[Flisk](https://github.com/flisk-sh/flisk-cli) runs several services together on your computer. This repo already includes a [`service.json`](service.json) that registers the resource as `vue-app`, so Flisk picks it up when this folder is inside a Flisk project.
 
 ```bash
 # from the folder that contains this template
 flisk up
 ```
 
-To add a second copy of this template in the same Flisk project, register it under a different resource name:
+To add a second copy to the same project, give it another resource name, unique across Flisk projects that share one Docker daemon:
 
 ```bash
 flisk resource vue-app-copy --type bring-your-own --stack shop --dockerfile ./Dockerfile --yes
 ```
 
-Use a resource name that is unique across Flisk projects sharing one Docker daemon.
+After `flisk up`, open the URL printed by `flisk status` (for a web UI like this one it is the host-root URL, not `/api/vue-app`). The container contract is in [docs/byo.md](https://github.com/flisk-sh/flisk-cli/blob/main/docs/byo.md).
 
-After `flisk up`, open the URL printed by `flisk status` (for a web UI like this template it is the host-root URL, not `/api/vue-app`).
+## Where it comes from
+
+Started from create-vue 3.24 and kept here as ordinary code, so you can read, change and deploy it. It is not an official release of that project.

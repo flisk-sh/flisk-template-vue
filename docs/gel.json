@@ -59,6 +59,10 @@
     ]
   },
   "reasons": {
-    "north-star": "template/example/starter repo, there is no product number to measure"
+    "north-star": "template/example/starter repo, there is no product number to measure",
+    "five-second-test": "index.html is the empty shell of a starter app, not a landing page; the app draws the heading, text and button"
+  },
+  "five_second": {
+    "pages": []
   }
 }

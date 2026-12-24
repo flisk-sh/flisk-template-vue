@@ -1,0 +1,102 @@
+:root {
+  color-scheme: light dark;
+  --text: light-dark(#1b1b1f, #ececf1);
+  --muted: light-dark(#5b5b66, #a3a3b0);
+  --line: light-dark(#d9d9e0, #3a3a45);
+  --back: light-dark(#ffffff, #16161a);
+  --accent: light-dark(#2f5bd7, #8fb0ff);
+  --on-accent: light-dark(#ffffff, #10131c);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--back);
+  color: var(--text);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  line-height: 1.2;
+}
+
+main > p {
+  color: var(--muted);
+}
+
+code {
+  font-size: 0.9em;
+}
+
+ul {
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  border-bottom: 1px solid var(--line);
+}
+
+label {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.75rem 0;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+input[type="checkbox"] {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--accent);
+}
+
+.done {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  padding: 0.6rem 1.1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
