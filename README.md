@@ -1,6 +1,6 @@
 # Vue starter
 
-[![Deploy to Flisk Ship](https://ship.flisk.si/button.svg)](https://ship.flisk.si/?repo=flisk-sh/flisk-template-vue)
+[![Deploy to Flisk Ship](https://ship.flisk.si/button.svg)](https://ship.flisk.si/deploy?url=https://github.com/flisk-sh/flisk-template-vue)
 
 A small Vue 3 app that works: one page, TypeScript, Vite and a test of the build. It has no server, so it deploys as a static site.
 
@@ -34,7 +34,7 @@ npm run build && npm test
 
 ## Deploy it
 
-Press **Deploy to Flisk Ship** above, or paste your repository's name at [ship.flisk.si](https://ship.flisk.si). Ship runs `npm ci` and `npm run build`, publishes `dist/` and gives you a public address. Keep it without a `start` script: with one, Ship runs a server instead.
+Press **Deploy to Flisk Ship** above: one press, and Ship signs you in with GitHub and puts this template online. For your own copy, change the repository in the button's link, or paste its name at [ship.flisk.si](https://ship.flisk.si). Ship runs `npm ci` and `npm run build`, publishes `dist/` and gives you a public address. Keep it without a `start` script: with one, Ship runs a server instead.
 
 Any static host works too: publish `dist/`. The [`Dockerfile`](Dockerfile) serves the same files.
 
